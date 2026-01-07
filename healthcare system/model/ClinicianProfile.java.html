@@ -1,0 +1,87 @@
+<html>
+<head>
+<title>ClinicianProfile.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ClinicianProfile.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">model</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">ClinicianProfile </span><span class="s2">{</span>
+    <span class="s0">private </span><span class="s1">String clinicianId</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String firstName</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String lastName</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String title</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String specialty</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String gmcNumber</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String phone</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String email</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String workplaceId</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String workplaceType</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String status</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String startDate</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">ClinicianProfile</span><span class="s2">(</span><span class="s1">String clinicianId</span><span class="s2">, </span><span class="s1">String firstName</span><span class="s2">,</span>
+                            <span class="s1">String lastName</span><span class="s2">, </span><span class="s1">String title</span><span class="s2">, </span><span class="s1">String specialty</span><span class="s2">,</span>
+                            <span class="s1">String gmcNumber</span><span class="s2">, </span><span class="s1">String phone</span><span class="s2">, </span><span class="s1">String email</span><span class="s2">,</span>
+                            <span class="s1">String workplaceId</span><span class="s2">, </span><span class="s1">String workplaceType</span><span class="s2">,</span>
+                            <span class="s1">String status</span><span class="s2">, </span><span class="s1">String startDate</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">clinicianId </span><span class="s2">= </span><span class="s1">clinicianId</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">firstName </span><span class="s2">= </span><span class="s1">firstName</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">lastName </span><span class="s2">= </span><span class="s1">lastName</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">title </span><span class="s2">= </span><span class="s1">title</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">specialty </span><span class="s2">= </span><span class="s1">specialty</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">gmcNumber </span><span class="s2">= </span><span class="s1">gmcNumber</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">phone </span><span class="s2">= </span><span class="s1">phone</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">email </span><span class="s2">= </span><span class="s1">email</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">workplaceId </span><span class="s2">= </span><span class="s1">workplaceId</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">workplaceType </span><span class="s2">= </span><span class="s1">workplaceType</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">status </span><span class="s2">= </span><span class="s1">status</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">startDate </span><span class="s2">= </span><span class="s1">startDate</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getClinicianId</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">clinicianId</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getFirstName</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">firstName</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getLastName</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">lastName</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getTitle</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">title</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getSpecialty</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">specialty</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getGmcNumber</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">gmcNumber</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getPhone</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">phone</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getEmail</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">email</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getWorkplaceId</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">workplaceId</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getWorkplaceType</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">workplaceType</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getStatus</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">status</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getStartDate</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">startDate</span><span class="s2">; }</span>
+
+    <span class="s0">public void </span><span class="s1">updateFrom</span><span class="s2">(</span><span class="s1">ClinicianProfile other</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">firstName </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">firstName</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">lastName </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">lastName</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">title </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">title</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">specialty </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">specialty</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">gmcNumber </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">gmcNumber</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">phone </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">phone</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">email </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">email</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">workplaceId </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">workplaceId</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">workplaceType </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">workplaceType</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">status </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">status</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">startDate </span><span class="s2">= </span><span class="s1">other</span><span class="s2">.</span><span class="s1">startDate</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String toCSV</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">String</span><span class="s2">.</span><span class="s1">join</span><span class="s2">(</span><span class="s3">&quot;,&quot;</span><span class="s2">, </span><span class="s1">clinicianId</span><span class="s2">, </span><span class="s1">firstName</span><span class="s2">, </span><span class="s1">lastName</span><span class="s2">, </span><span class="s1">title</span><span class="s2">,</span>
+                <span class="s1">specialty</span><span class="s2">, </span><span class="s1">gmcNumber</span><span class="s2">, </span><span class="s1">phone</span><span class="s2">, </span><span class="s1">email</span><span class="s2">, </span><span class="s1">workplaceId</span><span class="s2">, </span><span class="s1">workplaceType</span><span class="s2">,</span>
+                <span class="s1">status</span><span class="s2">, </span><span class="s1">startDate</span><span class="s2">);</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

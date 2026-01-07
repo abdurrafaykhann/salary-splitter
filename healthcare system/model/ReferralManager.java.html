@@ -1,0 +1,123 @@
+<html>
+<head>
+<title>ReferralManager.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ReferralManager.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">model</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">io</span><span class="s2">.</span><span class="s1">FileWriter</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">ReferralManager </span><span class="s2">{</span>
+
+    <span class="s0">private static </span><span class="s1">ReferralManager instance</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">ReferralRepository repository</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">queue </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+    <span class="s0">private static final </span><span class="s1">String EMAIL_LOG </span><span class="s2">= </span><span class="s3">&quot;data/referral_emails.txt&quot;</span><span class="s2">;</span>
+    <span class="s0">private static final </span><span class="s1">String EHR_LOG </span><span class="s2">= </span><span class="s3">&quot;data/referral_ehr_updates.txt&quot;</span><span class="s2">;</span>
+
+    <span class="s0">private </span><span class="s1">ReferralManager</span><span class="s2">() {</span>
+        <span class="s1">repository </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ReferralRepository</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public static </span><span class="s1">ReferralManager getInstance</span><span class="s2">() {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">instance </span><span class="s2">== </span><span class="s0">null</span><span class="s2">) {</span>
+            <span class="s1">instance </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ReferralManager</span><span class="s2">();</span>
+        <span class="s2">}</span>
+        <span class="s0">return </span><span class="s1">instance</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public synchronized void </span><span class="s1">saveReferral</span><span class="s2">(</span><span class="s1">Referral referral</span><span class="s2">) {</span>
+        <span class="s1">queue</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+        <span class="s1">processReferral</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public synchronized void </span><span class="s1">addReferral</span><span class="s2">(</span><span class="s1">Referral referral</span><span class="s2">) {</span>
+        <span class="s1">queue</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">all </span><span class="s2">= </span><span class="s1">repository</span><span class="s2">.</span><span class="s1">loadReferralCsv</span><span class="s2">();</span>
+        <span class="s1">all</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+        <span class="s1">repository</span><span class="s2">.</span><span class="s1">saveAllCsv</span><span class="s2">(</span><span class="s1">all</span><span class="s2">);</span>
+        <span class="s1">processReferral</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public synchronized void </span><span class="s1">updateReferral</span><span class="s2">(</span><span class="s1">String id</span><span class="s2">, </span><span class="s1">Referral updated</span><span class="s2">) {</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">all </span><span class="s2">= </span><span class="s1">repository</span><span class="s2">.</span><span class="s1">loadReferralCsv</span><span class="s2">();</span>
+        <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s4">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">all</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">all</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">i</span><span class="s2">).</span><span class="s1">getReferralId</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">id</span><span class="s2">)) {</span>
+                <span class="s1">all</span><span class="s2">.</span><span class="s1">set</span><span class="s2">(</span><span class="s1">i</span><span class="s2">, </span><span class="s1">updated</span><span class="s2">);</span>
+                <span class="s0">break</span><span class="s2">;</span>
+            <span class="s2">}</span>
+        <span class="s2">}</span>
+        <span class="s1">repository</span><span class="s2">.</span><span class="s1">saveAllCsv</span><span class="s2">(</span><span class="s1">all</span><span class="s2">);</span>
+        <span class="s1">queue</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">updated</span><span class="s2">);</span>
+        <span class="s1">processReferral</span><span class="s2">(</span><span class="s1">updated</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public synchronized void </span><span class="s1">deleteReferral</span><span class="s2">(</span><span class="s1">String id</span><span class="s2">) {</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">all </span><span class="s2">= </span><span class="s1">repository</span><span class="s2">.</span><span class="s1">loadReferralCsv</span><span class="s2">();</span>
+        <span class="s1">all</span><span class="s2">.</span><span class="s1">removeIf</span><span class="s2">(</span><span class="s1">r -&gt; r</span><span class="s2">.</span><span class="s1">getReferralId</span><span class="s2">().</span><span class="s1">equals</span><span class="s2">(</span><span class="s1">id</span><span class="s2">));</span>
+        <span class="s1">repository</span><span class="s2">.</span><span class="s1">saveAllCsv</span><span class="s2">(</span><span class="s1">all</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">processReferral</span><span class="s2">(</span><span class="s1">Referral referral</span><span class="s2">) {</span>
+        <span class="s1">repository</span><span class="s2">.</span><span class="s1">saveReferral</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+        <span class="s1">logEmail</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+        <span class="s1">logEhrUpdate</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+        <span class="s1">queue</span><span class="s2">.</span><span class="s1">remove</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">logEmail</span><span class="s2">(</span><span class="s1">Referral referral</span><span class="s2">) {</span>
+        <span class="s1">String content </span><span class="s2">= </span><span class="s3">&quot;EMAIL -&gt; Referral &quot; </span><span class="s2">+ </span><span class="s1">referral</span><span class="s2">.</span><span class="s1">getReferralId</span><span class="s2">() +</span>
+                <span class="s3">&quot; for patient &quot; </span><span class="s2">+ </span><span class="s1">referral</span><span class="s2">.</span><span class="s1">getPatientId</span><span class="s2">() +</span>
+                <span class="s3">&quot; | urgency: &quot; </span><span class="s2">+ </span><span class="s1">referral</span><span class="s2">.</span><span class="s1">getUrgency</span><span class="s2">() +</span>
+                <span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">Notes: &quot; </span><span class="s2">+ </span><span class="s1">referral</span><span class="s2">.</span><span class="s1">getNotes</span><span class="s2">() + </span><span class="s3">&quot;</span><span class="s0">\n\n</span><span class="s3">&quot;</span><span class="s2">;</span>
+        <span class="s1">appendToFile</span><span class="s2">(</span><span class="s1">EMAIL_LOG</span><span class="s2">, </span><span class="s1">content</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">logEhrUpdate</span><span class="s2">(</span><span class="s1">Referral referral</span><span class="s2">) {</span>
+        <span class="s1">String content </span><span class="s2">= </span><span class="s3">&quot;EHR UPDATE -&gt; Referral &quot; </span><span class="s2">+ </span><span class="s1">referral</span><span class="s2">.</span><span class="s1">getReferralId</span><span class="s2">() +</span>
+                <span class="s3">&quot; recorded for patient &quot; </span><span class="s2">+ </span><span class="s1">referral</span><span class="s2">.</span><span class="s1">getPatientId</span><span class="s2">() +</span>
+                <span class="s3">&quot; | urgency: &quot; </span><span class="s2">+ </span><span class="s1">referral</span><span class="s2">.</span><span class="s1">getUrgency</span><span class="s2">() + </span><span class="s3">&quot;</span><span class="s0">\n\n</span><span class="s3">&quot;</span><span class="s2">;</span>
+        <span class="s1">appendToFile</span><span class="s2">(</span><span class="s1">EHR_LOG</span><span class="s2">, </span><span class="s1">content</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">private void </span><span class="s1">appendToFile</span><span class="s2">(</span><span class="s1">String path</span><span class="s2">, </span><span class="s1">String data</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">FileWriter fw </span><span class="s2">= </span><span class="s0">new </span><span class="s1">FileWriter</span><span class="s2">(</span><span class="s1">path</span><span class="s2">, </span><span class="s0">true</span><span class="s2">)) {</span>
+            <span class="s1">fw</span><span class="s2">.</span><span class="s1">write</span><span class="s2">(</span><span class="s1">data</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">Exception e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Referral log error: &quot; </span><span class="s2">+ </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">loadReferralSummaries</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">repository</span><span class="s2">.</span><span class="s1">loadAllReferrals</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">getQueueSnapshot</span><span class="s2">() {</span>
+        <span class="s0">return new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;(</span><span class="s1">queue</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">loadReferralCsv</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">repository</span><span class="s2">.</span><span class="s1">loadReferralCsv</span><span class="s2">();</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">getAllReferrals</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s1">repository</span><span class="s2">.</span><span class="s1">loadReferralCsv</span><span class="s2">();</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>

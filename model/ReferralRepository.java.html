@@ -1,0 +1,139 @@
+<html>
+<head>
+<title>ReferralRepository.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #6aab73;}
+.s4 { color: #7a7e85;}
+.s5 { color: #2aacb8;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+ReferralRepository.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">model</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">io</span><span class="s2">.*;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">ArrayList</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">List</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">ReferralRepository </span><span class="s2">{</span>
+
+    <span class="s0">private static final </span><span class="s1">String SOURCE_CSV </span><span class="s2">= </span><span class="s3">&quot;data/referrals.csv&quot;</span><span class="s2">;</span>
+    <span class="s0">private static final </span><span class="s1">String FILE_PATH </span><span class="s2">= </span><span class="s3">&quot;data/referrals_output.txt&quot;</span><span class="s2">;</span>
+
+    <span class="s0">private static final </span><span class="s1">String CSV_HEADER </span><span class="s2">=</span>
+            <span class="s3">&quot;referral_id,patient_id,referring_clinician_id,referred_to_clinician_id,&quot; </span><span class="s2">+</span>
+                    <span class="s3">&quot;referring_facility_id,referred_to_facility_id,referral_date,urgency_level,&quot; </span><span class="s2">+</span>
+                    <span class="s3">&quot;referral_reason,clinical_summary,requested_investigations,status,&quot; </span><span class="s2">+</span>
+                    <span class="s3">&quot;appointment_id,notes,created_date,last_updated&quot;</span><span class="s2">;</span>
+
+    <span class="s4">/* ================= READ CSV ================= */</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">loadReferralCsv</span><span class="s2">() {</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">referrals </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">File file </span><span class="s2">= </span><span class="s0">new </span><span class="s1">File</span><span class="s2">(</span><span class="s1">SOURCE_CSV</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">file</span><span class="s2">.</span><span class="s1">exists</span><span class="s2">()) {</span>
+            <span class="s0">return </span><span class="s1">referrals</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">BufferedReader br </span><span class="s2">= </span><span class="s0">new </span><span class="s1">BufferedReader</span><span class="s2">(</span><span class="s0">new </span><span class="s1">FileReader</span><span class="s2">(</span><span class="s1">file</span><span class="s2">))) {</span>
+            <span class="s1">br</span><span class="s2">.</span><span class="s1">readLine</span><span class="s2">(); </span><span class="s4">// skip header</span>
+            <span class="s1">String line</span><span class="s2">;</span>
+
+            <span class="s0">while </span><span class="s2">((</span><span class="s1">line </span><span class="s2">= </span><span class="s1">br</span><span class="s2">.</span><span class="s1">readLine</span><span class="s2">()) != </span><span class="s0">null</span><span class="s2">) {</span>
+                <span class="s1">String</span><span class="s2">[] </span><span class="s1">d </span><span class="s2">= </span><span class="s1">line</span><span class="s2">.</span><span class="s1">split</span><span class="s2">(</span><span class="s3">&quot;,(?=(?:[^</span><span class="s0">\&quot;</span><span class="s3">]*</span><span class="s0">\&quot;</span><span class="s3">[^</span><span class="s0">\&quot;</span><span class="s3">]*</span><span class="s0">\&quot;</span><span class="s3">)*[^</span><span class="s0">\&quot;</span><span class="s3">]*$)&quot;</span><span class="s2">, -</span><span class="s5">1</span><span class="s2">);</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">d</span><span class="s2">.</span><span class="s1">length </span><span class="s2">&lt; </span><span class="s5">16</span><span class="s2">) </span><span class="s0">continue</span><span class="s2">;</span>
+
+                <span class="s1">referrals</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s0">new </span><span class="s1">Referral</span><span class="s2">(</span>
+                        <span class="s1">d</span><span class="s2">[</span><span class="s5">0</span><span class="s2">],   </span><span class="s4">// referral_id</span>
+                        <span class="s1">d</span><span class="s2">[</span><span class="s5">1</span><span class="s2">],   </span><span class="s4">// patient_id</span>
+                        <span class="s1">d</span><span class="s2">[</span><span class="s5">7</span><span class="s2">],   </span><span class="s4">// urgency_level</span>
+                        <span class="s1">d</span><span class="s2">[</span><span class="s5">13</span><span class="s2">]   </span><span class="s4">// notes</span>
+                <span class="s2">));</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">IOException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Error reading referrals.csv: &quot; </span><span class="s2">+ </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+        <span class="s2">}</span>
+
+        <span class="s0">return </span><span class="s1">referrals</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/* ================= WRITE CSV ================= */</span>
+
+    <span class="s0">public void </span><span class="s1">saveAllCsv</span><span class="s2">(</span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">referrals</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">FileWriter fw </span><span class="s2">= </span><span class="s0">new </span><span class="s1">FileWriter</span><span class="s2">(</span><span class="s1">SOURCE_CSV</span><span class="s2">, </span><span class="s0">false</span><span class="s2">)) {</span>
+            <span class="s1">fw</span><span class="s2">.</span><span class="s1">write</span><span class="s2">(</span><span class="s1">CSV_HEADER </span><span class="s2">+ </span><span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">&quot;</span><span class="s2">);</span>
+
+            <span class="s0">for </span><span class="s2">(</span><span class="s0">int </span><span class="s1">i </span><span class="s2">= </span><span class="s5">0</span><span class="s2">; </span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">referrals</span><span class="s2">.</span><span class="s1">size</span><span class="s2">(); </span><span class="s1">i</span><span class="s2">++) {</span>
+                <span class="s1">fw</span><span class="s2">.</span><span class="s1">write</span><span class="s2">(</span><span class="s1">referrals</span><span class="s2">.</span><span class="s1">get</span><span class="s2">(</span><span class="s1">i</span><span class="s2">).</span><span class="s1">toCsvLine</span><span class="s2">());</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">i </span><span class="s2">&lt; </span><span class="s1">referrals</span><span class="s2">.</span><span class="s1">size</span><span class="s2">() - </span><span class="s5">1</span><span class="s2">) {</span>
+                    <span class="s1">fw</span><span class="s2">.</span><span class="s1">write</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">&quot;</span><span class="s2">);</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">IOException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Error saving referrals.csv: &quot; </span><span class="s2">+ </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/* ================= APPEND (USED BY VIEW) ================= */</span>
+
+    <span class="s0">public void </span><span class="s1">appendReferralToCsv</span><span class="s2">(</span><span class="s1">Referral referral</span><span class="s2">) {</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">Referral</span><span class="s2">&gt; </span><span class="s1">all </span><span class="s2">= </span><span class="s1">loadReferralCsv</span><span class="s2">();</span>
+        <span class="s1">all</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">);</span>
+        <span class="s1">saveAllCsv</span><span class="s2">(</span><span class="s1">all</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s4">/* ================= TEXT LOG ================= */</span>
+
+    <span class="s0">public void </span><span class="s1">saveReferral</span><span class="s2">(</span><span class="s1">Referral referral</span><span class="s2">) {</span>
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">FileWriter fw </span><span class="s2">= </span><span class="s0">new </span><span class="s1">FileWriter</span><span class="s2">(</span><span class="s1">FILE_PATH</span><span class="s2">, </span><span class="s0">true</span><span class="s2">)) {</span>
+            <span class="s1">fw</span><span class="s2">.</span><span class="s1">write</span><span class="s2">(</span><span class="s1">referral</span><span class="s2">.</span><span class="s1">format</span><span class="s2">());</span>
+            <span class="s1">fw</span><span class="s2">.</span><span class="s1">write</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">-------------------------</span><span class="s0">\n</span><span class="s3">&quot;</span><span class="s2">);</span>
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">IOException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Error saving referral log: &quot; </span><span class="s2">+ </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+        <span class="s2">}</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">List</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">loadAllReferrals</span><span class="s2">() {</span>
+        <span class="s1">List</span><span class="s2">&lt;</span><span class="s1">String</span><span class="s2">&gt; </span><span class="s1">referrals </span><span class="s2">= </span><span class="s0">new </span><span class="s1">ArrayList</span><span class="s2">&lt;&gt;();</span>
+        <span class="s1">File file </span><span class="s2">= </span><span class="s0">new </span><span class="s1">File</span><span class="s2">(</span><span class="s1">FILE_PATH</span><span class="s2">);</span>
+
+        <span class="s0">if </span><span class="s2">(!</span><span class="s1">file</span><span class="s2">.</span><span class="s1">exists</span><span class="s2">()) {</span>
+            <span class="s0">return </span><span class="s1">referrals</span><span class="s2">;</span>
+        <span class="s2">}</span>
+
+        <span class="s0">try </span><span class="s2">(</span><span class="s1">BufferedReader br </span><span class="s2">= </span><span class="s0">new </span><span class="s1">BufferedReader</span><span class="s2">(</span><span class="s0">new </span><span class="s1">FileReader</span><span class="s2">(</span><span class="s1">FILE_PATH</span><span class="s2">))) {</span>
+            <span class="s1">String line</span><span class="s2">;</span>
+            <span class="s1">StringBuilder entry </span><span class="s2">= </span><span class="s0">new </span><span class="s1">StringBuilder</span><span class="s2">();</span>
+
+            <span class="s0">while </span><span class="s2">((</span><span class="s1">line </span><span class="s2">= </span><span class="s1">br</span><span class="s2">.</span><span class="s1">readLine</span><span class="s2">()) != </span><span class="s0">null</span><span class="s2">) {</span>
+                <span class="s0">if </span><span class="s2">(</span><span class="s1">line</span><span class="s2">.</span><span class="s1">startsWith</span><span class="s2">(</span><span class="s3">&quot;---&quot;</span><span class="s2">)) {</span>
+                    <span class="s1">referrals</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">entry</span><span class="s2">.</span><span class="s1">toString</span><span class="s2">());</span>
+                    <span class="s1">entry</span><span class="s2">.</span><span class="s1">setLength</span><span class="s2">(</span><span class="s5">0</span><span class="s2">);</span>
+                <span class="s2">} </span><span class="s0">else </span><span class="s2">{</span>
+                    <span class="s1">entry</span><span class="s2">.</span><span class="s1">append</span><span class="s2">(</span><span class="s1">line</span><span class="s2">).</span><span class="s1">append</span><span class="s2">(</span><span class="s3">&quot;</span><span class="s0">\n</span><span class="s3">&quot;</span><span class="s2">);</span>
+                <span class="s2">}</span>
+            <span class="s2">}</span>
+
+            <span class="s0">if </span><span class="s2">(</span><span class="s1">entry</span><span class="s2">.</span><span class="s1">length</span><span class="s2">() &gt; </span><span class="s5">0</span><span class="s2">) {</span>
+                <span class="s1">referrals</span><span class="s2">.</span><span class="s1">add</span><span class="s2">(</span><span class="s1">entry</span><span class="s2">.</span><span class="s1">toString</span><span class="s2">());</span>
+            <span class="s2">}</span>
+
+        <span class="s2">} </span><span class="s0">catch </span><span class="s2">(</span><span class="s1">IOException e</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s3">&quot;Error reading referral log: &quot; </span><span class="s2">+ </span><span class="s1">e</span><span class="s2">.</span><span class="s1">getMessage</span><span class="s2">());</span>
+        <span class="s2">}</span>
+
+        <span class="s0">return </span><span class="s1">referrals</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span>
+</pre>
+</body>
+</html>

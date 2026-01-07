@@ -1,0 +1,62 @@
+<html>
+<head>
+<title>Referral.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #7a7e85;}
+.s4 { color: #2aacb8;}
+.s5 { color: #6aab73;}
+</style>
+</head>
+<body bgcolor="#191a1c">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+Referral.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">model</span><span class="s2">;</span>
+
+<span class="s0">public class </span><span class="s1">Referral </span><span class="s2">{</span>
+    <span class="s0">private </span><span class="s1">String referralId</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String patientId</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String urgency</span><span class="s2">;</span>
+    <span class="s0">private </span><span class="s1">String notes</span><span class="s2">;</span>
+
+    <span class="s0">public </span><span class="s1">Referral</span><span class="s2">(</span><span class="s1">String referralId</span><span class="s2">, </span><span class="s1">String patientId</span><span class="s2">,</span>
+                    <span class="s1">String urgency</span><span class="s2">, </span><span class="s1">String notes</span><span class="s2">) {</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">referralId </span><span class="s2">= </span><span class="s1">referralId</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">patientId </span><span class="s2">= </span><span class="s1">patientId</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">urgency </span><span class="s2">= </span><span class="s1">urgency</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">notes </span><span class="s2">= </span><span class="s1">notes</span><span class="s2">;</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String getReferralId</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">referralId</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getPatientId</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">patientId</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getUrgency</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">urgency</span><span class="s2">; }</span>
+    <span class="s0">public </span><span class="s1">String getNotes</span><span class="s2">() { </span><span class="s0">return </span><span class="s1">notes</span><span class="s2">; }</span>
+
+    <span class="s0">public </span><span class="s1">String toCsvLine</span><span class="s2">() {</span>
+        <span class="s3">// CSV columns (16): id, patient, referring_clinician, referred_to_clinician,</span>
+        <span class="s3">// referring_facility, referred_to_facility, referral_date, urgency_level,</span>
+        <span class="s3">// referral_reason, clinical_summary, requested_investigations, status,</span>
+        <span class="s3">// appointment_id, notes, created_date, last_updated</span>
+        <span class="s1">String</span><span class="s2">[] </span><span class="s1">cols </span><span class="s2">= </span><span class="s0">new </span><span class="s1">String</span><span class="s2">[</span><span class="s4">16</span><span class="s2">];</span>
+        <span class="s1">cols</span><span class="s2">[</span><span class="s4">0</span><span class="s2">] = </span><span class="s1">referralId</span><span class="s2">;</span>
+        <span class="s1">cols</span><span class="s2">[</span><span class="s4">1</span><span class="s2">] = </span><span class="s1">patientId</span><span class="s2">;</span>
+        <span class="s1">cols</span><span class="s2">[</span><span class="s4">7</span><span class="s2">] = </span><span class="s1">urgency</span><span class="s2">;</span>
+        <span class="s1">cols</span><span class="s2">[</span><span class="s4">13</span><span class="s2">] = </span><span class="s1">notes </span><span class="s2">!= </span><span class="s0">null </span><span class="s2">? </span><span class="s1">notes</span><span class="s2">.</span><span class="s1">replace</span><span class="s2">(</span><span class="s5">&quot;,&quot;</span><span class="s2">, </span><span class="s5">&quot; &quot;</span><span class="s2">) : </span><span class="s5">&quot;&quot;</span><span class="s2">;</span>
+        <span class="s0">return </span><span class="s1">String</span><span class="s2">.</span><span class="s1">join</span><span class="s2">(</span><span class="s5">&quot;,&quot;</span><span class="s2">, </span><span class="s1">cols</span><span class="s2">);</span>
+    <span class="s2">}</span>
+
+    <span class="s0">public </span><span class="s1">String format</span><span class="s2">() {</span>
+        <span class="s0">return </span><span class="s5">&quot;Referral ID: &quot; </span><span class="s2">+ </span><span class="s1">referralId </span><span class="s2">+</span>
+                <span class="s5">&quot;</span><span class="s0">\n</span><span class="s5">Patient ID: &quot; </span><span class="s2">+ </span><span class="s1">patientId </span><span class="s2">+</span>
+                <span class="s5">&quot;</span><span class="s0">\n</span><span class="s5">Urgency: &quot; </span><span class="s2">+ </span><span class="s1">urgency </span><span class="s2">+</span>
+                <span class="s5">&quot;</span><span class="s0">\n</span><span class="s5">Notes: &quot; </span><span class="s2">+ </span><span class="s1">notes</span><span class="s2">;</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
